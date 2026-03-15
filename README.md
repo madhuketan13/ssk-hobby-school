@@ -1,0 +1,1 @@
+# ssk-hobby-school
