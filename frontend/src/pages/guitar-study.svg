@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="156" viewBox="0 0 420 156">
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#64716e" stroke-width=".45" opacity=".42"/></pattern>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#766657" opacity=".26" stroke-width=".7"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="418" height="154" fill="url(#grid)"/>
+  <g fill="none" stroke="#68726f" stroke-width="1">
+    <path d="M2 12V2h10m396 0h10v10M2 144v10h10m396 0h10v-10"/>
+    <path d="M21 114h376" stroke-dasharray="3 5"/>
+  </g>
+  <g transform="translate(24 101) rotate(-12)" stroke="#343c39" stroke-linejoin="round">
+    <path id="body" d="M5 0C4-34 25-53 53-51c20 1 27 15 43 14 15-1 14-13 34-12 20 1 34 22 33 49 1 27-13 48-33 49-20 1-19-11-34-12-16-1-23 13-43 14C25 53 4 34 5 0Z" fill="#bca88e" stroke-width="2.5"/>
+    <use href="#body" fill="url(#grain)" style="fill:url(#grain)" opacity=".4"/>
+    <path d="M10 0c0-31 16-48 43-47 20 1 27 16 44 14 17-2 17-14 33-12 17 2 29 20 29 45s-12 43-29 45c-16 2-16-10-33-12-17-2-24 13-44 14C26 48 10 31 10 0Z" fill="url(#grain)"/>
+    <circle cx="115" r="20" fill="#e3e8e9"/><circle cx="115" r="16" fill="#37403c"/>
+    <path d="M138-9l188 4v10L138 9Z" fill="#847563"/>
+    <path d="M320-6l12-5 37 2 4 9-4 9-37 2-12-5Z" fill="#bca88e" stroke-width="2"/>
+    <g fill="#343c39"><rect x="49" y="-18" width="8" height="36" rx="2"/><path d="M337-11v-4h4v4m9 0v-4h4v4m9 1v-4h4v4m-30 20v4h4v-4m9 0v4h4v-4m9-1v4h4v-4"/></g>
+    <path d="M151-8V8m11-16V8m12-16V8m14-16V8m15-15V7m17-14V7m19-14V7m22-13V6m24-12V6m27-11V5" fill="none"/>
+    <path d="M54-4h307M54-2h307M54 0h307M54 2h307M54 4h307" stroke="#eee9dc" stroke-width=".65"/>
+  </g>
+</svg>

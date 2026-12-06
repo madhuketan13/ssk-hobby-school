@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:sqlite:ssk-dev.db
+    driver-class-name: org.sqlite.JDBC
+  
+  jpa:
+    properties:
+      hibernate.jdbc.use_get_generated_keys: false
+    database-platform: com.ssk.config.DevSQLiteDialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+logging:
+  level:
+    com.ssk: DEBUG
+    org.springframework.security: DEBUG
