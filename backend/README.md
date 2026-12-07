@@ -85,6 +85,8 @@ mvn spring-boot:run -Dspring-boot.run.profiles=prod
 - Update schema only (preserves data)
 - Environment variables for credentials:
   - `DB_USERNAME` - Database username
+  - `DB_URL` - Production MySQL JDBC URL (alternatively set `SPRING_DATASOURCE_URL`)
+  - `CLOUD_SQL_INSTANCE` / `DB_NAME` - On Cloud Run, the Cloud SQL connection name and database; the URL is built from these when `DB_URL` is unset
   - `DB_PASSWORD` - Database password
 
 ### JWT Configuration

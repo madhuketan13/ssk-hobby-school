@@ -25,7 +25,17 @@ public class JwtUtil {
     private final Key signingKey;
 
     public JwtUtil(@Value("${jwt.secret}") String secret) {
-        this.signingKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
+        this.signingKey = parseSigningKey(secret);
+    }
+
+    private static Key parseSigningKey(String secret) {
+        try {
+            return Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret.trim()));
+        } catch (RuntimeException e) {
+            throw new IllegalStateException(
+                    "JWT_SECRET must be a Base64-encoded value of at least 32 random bytes "
+                            + "(for example: node -p \"require('node:crypto').randomBytes(32).toString('base64')\")", e);
+        }
     }
     
     @Value("${jwt.expiration}")

@@ -2,6 +2,50 @@
 
 Complete setup instructions to get the application running on your machine.
 
+## Google Cloud deployment
+
+Architecture: Firebase Hosting serves the React build and forwards `/api/**` to the
+`ssk-api` Cloud Run service (Mumbai, `asia-south1`), which connects to the Cloud SQL
+MySQL instance `ssk-hobby-school-db` through the Cloud SQL Java connector. The browser
+only ever talks to the Hosting URL, so no CORS setup or public database access is needed.
+
+### 1. Backend (Cloud Run + Cloud SQL)
+
+From the repository root, in PowerShell, after `gcloud auth login`:
+
+```powershell
+.\deploy\deploy-backend.ps1
+```
+
+The script is safe to re-run. It enables the required APIs, creates a least-privilege
+runtime service account, the `ssk_school` database, an `ssk_app` MySQL user, and Secret
+Manager secrets (`ssk-db-password`, `ssk-jwt-secret`, and `ssk-admin-password`, which you
+choose when prompted), then builds the image in Cloud Build (running the backend tests),
+deploys it, and checks that `/api/courses` returns the six courses from Cloud SQL.
+Nothing secret is printed or stored in the repository. Pass `-MinInstances 1` to avoid
+cold starts (about 20-30 seconds when idle) at an additional monthly cost.
+
+Configuration the `prod` profile reads: `CLOUD_SQL_INSTANCE`, `DB_NAME`, `DB_USERNAME`,
+`DB_PASSWORD`, `JWT_SECRET`, optional `ADMIN_PASSWORD`, `CORS_ALLOWED_ORIGINS`, or `DB_URL`
+to replace the Cloud SQL URL entirely. Existing secrets are never overwritten by a re-run;
+rotating one means adding a new Secret Manager version and redeploying.
+
+### 2. Frontend (Firebase Hosting)
+
+1. Add Firebase to the **existing** project (do not create a new Firebase project; Hosting can
+   only forward to Cloud Run in the same project). With the Firebase CLI signed in
+   (`firebase login`), run `firebase projects:addfirebase project-e94d0bfd-dc5f-4b52-86b`.
+   Billing must already be enabled on the project (Blaze plan, which your trial credit covers).
+2. From `frontend/`: `npm ci` then `npm run build`.
+3. From the repository root: `firebase login`, then
+   `firebase deploy --only hosting --project project-e94d0bfd-dc5f-4b52-86b`.
+4. Open the Hosting URL, confirm `/api/courses` returns JSON, refresh `/login`, and sign
+   in as `admin@ssk.com` with the admin password you chose.
+
+Registration is currently public; admin-first enrollment and fee history are not part of
+this deployment. Review costs, backups, and the `ddl-auto: update` schema setting before
+storing real student records.
+
 ## ⚡ Quick Setup (5 minutes)
 
 ### Step 1: Install Dependencies
@@ -121,6 +165,24 @@ c:\Users\Madhu.K.Palakurthy\project\ssk\
 - **Auto-created**: Yes
 - **Sample Data**: Automatically loaded
 
+### Testing with local MySQL
+
+Create `ssk_school_test` on `localhost:3306`. In a fresh PowerShell terminal,
+follow Step 2 above to set `JWT_SECRET`, then use these commands **instead of**
+the default backend start command:
+
+```powershell
+$cred = Get-Credential -Message "Local MySQL login for ssk_school_test"
+$env:DB_USERNAME = $cred.UserName
+$env:DB_PASSWORD = $cred.GetNetworkCredential().Password
+$env:SPRING_PROFILES_ACTIVE = "local-mysql"
+java -jar .\target\ssk-backend-1.0.0.jar
+```
+
+Run from `backend` with a current build. Check `http://localhost:8080/api/courses`
+against `SELECT id, name FROM ssk_school_test.courses ORDER BY id;` in Workbench.
+The local profile updates tables; it does not drop them on shutdown.
+
 ### Switching to MySQL (Production)
 
 1. **Install MySQL**: [Download MySQL](https://dev.mysql.com/downloads/)
@@ -133,7 +195,7 @@ GRANT ALL PRIVILEGES ON ssk_school.* TO 'ssk_user'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
-3. **Configure the backend environment**: set `DB_USERNAME`, `DB_PASSWORD`, and `JWT_SECRET` via your deployment's secret manager. Do not put passwords or signing keys in source control.
+3. **Configure the backend environment**: set `DB_URL` to the production JDBC URL (or override it with Spring's standard `SPRING_DATASOURCE_URL`) and set `DB_USERNAME`, `DB_PASSWORD`, and `JWT_SECRET`. Do not put passwords or signing keys in source control.
 
 4. **Run with production profile**:
 ```powershell

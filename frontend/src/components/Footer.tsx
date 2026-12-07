@@ -41,10 +41,10 @@ export const Footer: React.FC = () => {
                 <MapPin className="h-4 w-4 text-gold-400" /> Hyderabad, India
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-gold-400" /> +91 XXXXX-XXXXX
+                <Phone className="h-4 w-4 text-gold-400" /> +91 9396254383
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-gold-400" /> info@srisaikrupa.com
+                <Mail className="h-4 w-4 text-gold-400" /> sskhobbyschool@gmail.com
               </div>
             </div>
           </div>
